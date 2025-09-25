@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        h2 {
+            color: brown;
+            text-align: center;
+        }
+        form {  
+            margin: 20px;
+            text-align: center;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+            text-align: center;
+        }
+        input {
+            margin-left: 10px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 5px 15px;
+            font-size: 14px;
+            color: rgb(0, 0, 0);
+        }
+    </style>
+    <body>
+        <h2>Add Product</h2>
+        <form th:action="@{/add}" th:object="${user}" method="post">
+        Name: <input type="text" th:field="*{name}"/><br><br>
+        Price: <input type="number" step="0.01" th:field="*{price}"/><br><br>
+        Category: <input type="text" th:field="*{category}"/><br><br>
+        <button type="submit">Save</button>
+    </form>
+    <br>
+    <button><a href="/">Back to home page</a></button>
+    </body>
+</html>
